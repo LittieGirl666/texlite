@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Fake latexmk for tests (no TeX needed). Understands: \\undefinedcs -> error, \\loopforever -> hang,
+\\newpage -> extra page. Writes <stem>.pdf/.log/.synctex.gz in cwd like the real one."""
+import os, re, sys, time, zlib
+
+args = [a for a in sys.argv[1:]]
+main = args[-1]
+stem = os.path.splitext(main)[0]
+src = open(main, encoding="utf-8").read()
+
+def expand(text, depth=0):
+    def rep(m):
+        name = m.group(1)
+        p = name if name.endswith(".tex") else name + ".tex"
+        if depth < 5 and os.path.exists(p):
+            return expand(open(p, encoding="utf-8").read(), depth + 1)
+        return ""
+    return re.sub(r"\\input\{([^}]+)\}", rep, text)
+
+full = expand(src)
+log = ["This is FakeTeX, Version 3.141592653 (TeX Live 2099) (preloaded format=pdflatex)",
+       "(./%s" % main, "LaTeX2e <2099-01-01>"]
+if "\\loopforever" in full:
+    time.sleep(3600)
+err = None
+for i, line in enumerate(src.splitlines(), 1):
+    if "\\undefinedcs" in line:
+        err = i
+if err:
+    log += ["./%s:%d: Undefined control sequence." % (main, err), "l.%d \\undefinedcs" % err, "",
+            "Overfull \\hbox (12.3pt too wide) in paragraph at lines 3--4", ")",
+            "! Emergency stop.", "<*> %s" % main]
+    open(stem + ".log", "w").write("\n".join(log) + "\n")
+    print("Latexmk: Errors, so I did not complete making targets")
+    sys.exit(12)
+pages = full.count("\\newpage") + 1
+log += ["LaTeX Warning: Citation `nobody' on page 1 undefined on input line 3.", ")",
+        "Output written on %s.pdf (%d page%s, 1234 bytes)." % (stem, pages, "" if pages == 1 else "s")]
+
+def pdf(npages):
+    objs = ["<< /Type /Catalog /Pages 2 0 R >>"]
+    kids = " ".join("%d 0 R" % (3 + 2 * i) for i in range(npages))
+    objs.append("<< /Type /Pages /Kids [%s] /Count %d >>" % (kids, npages))
+    font = 3 + 2 * npages
+    for i in range(npages):
+        objs.append("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents %d 0 R "
+                    "/Resources << /Font << /F1 %d 0 R >> >> >>" % (4 + 2 * i, font))
+        s = "BT /F1 24 Tf 72 700 Td (TeXLite fake page %d) Tj ET" % (i + 1)
+        objs.append("<< /Length %d >>\nstream\n%s\nendstream" % (len(s), s))
+    objs.append("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
+    out = b"%PDF-1.4\n"
+    offs = []
+    for n, o in enumerate(objs, 1):
+        offs.append(len(out))
+        out += ("%d 0 obj\n%s\nendobj\n" % (n, o)).encode()
+    xref = len(out)
+    out += ("xref\n0 %d\n0000000000 65535 f \n" % (len(objs) + 1)).encode()
+    for o in offs:
+        out += ("%010d 00000 n \n" % o).encode()
+    out += ("trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (len(objs) + 1, xref)).encode()
+    return out
+
+open(stem + ".pdf", "wb").write(pdf(pages))
+open(stem + ".log", "w").write("\n".join(log) + "\n")
+open(stem + ".synctex.gz", "wb").write(zlib.compress(b"fake"))
+print("Latexmk: All targets are up-to-date")

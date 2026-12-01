@@ -1,0 +1,56 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.5.1)  30 NOV 2026 21:00
+entering extended mode
+ restricted \write18 enabled.
+**main.tex
+(./main.tex
+LaTeX2e <2023-11-01> patch level 1
+(/usr/local/texlive/2024/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2023/05/17 v1.4n Standard LaTeX document class
+(/usr/local/texlive/2024/texmf-dist/tex/latex/base/size11.clo
+File: size11.clo 2023/05/17 v1.4n Standard LaTeX file (size option)
+))
+(/usr/local/texlive/2024/texmf-dist/tex/latex/natbib/natbib.sty
+Package: natbib 2010/09/13 8.31b (PWD, AO)
+)
+(./main.aux)
+(./sections/intro.tex
+./sections/intro.tex:7: Undefined control sequence.
+l.7 Lightweight tools keep the \foo
+                                    {} focus on writing.
+The control sequence at the end of the top line
+of your error message was never \def'ed.
+
+LaTeX Warning: Reference `sec:missing' on page 1 undefined on input line 9.
+
+
+Package natbib Warning: Citation `nobody2020' on page 1 undefined on input line 12.
+
+)
+(./sections/method.tex
+Overfull \hbox (15.82pt too wide) in paragraph at lines 4--6
+[]\T1/cmr/m/n/10.95 We com-pile re-motely and pre-view lo-cally. The cost of a
+ []
+
+./sections/method.tex:12: LaTeX Error: Environment equtaion undefined.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...
+
+l.12 \begin{equtaion}
+
+Underfull \hbox (badness 10000) in paragraph at lines 20--20
+
+ []
+
+)
+LaTeX Warning: There were undefined references.
+
+LaTeX Font Warning: Font shape `OMS/cmr/m/n' undefined
+(Font)              using `OMS/cmsy/m/n' instead
+(Font)              for symbol `textbraceleft' on input line 30.
+
+ )
+(see the transcript file for additional information)</usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb>
+Output written on main.pdf (3 pages, 123456 bytes).
+SyncTeX written on main.synctex.gz.

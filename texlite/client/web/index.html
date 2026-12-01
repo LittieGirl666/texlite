@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TeXLite</title>
+  <link rel="icon" href="/img/petal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/codemirror/codemirror.min.css">
+  <link rel="stylesheet" href="/vendor/codemirror/addon/dialog/dialog.min.css">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="/vendor/codemirror/codemirror.min.js"></script>
+  <script src="/vendor/codemirror/mode/stex/stex.min.js"></script>
+  <script src="/vendor/codemirror/addon/search/searchcursor.min.js"></script>
+  <script src="/vendor/codemirror/addon/dialog/dialog.min.js"></script>
+  <script src="/vendor/codemirror/addon/search/search.min.js"></script>
+  <script src="/vendor/codemirror/addon/search/jump-to-line.min.js"></script>
+  <script src="/vendor/codemirror/addon/selection/active-line.min.js"></script>
+  <script src="/vendor/codemirror/addon/edit/matchbrackets.min.js"></script>
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body class="mode-classic">
+  <header id="topbar" class="topbar">
+    <div class="brand" title="TeXLite"><span class="sakura-ico" aria-hidden="true"></span><span class="brand-name">TeXLite</span><span class="brand-flower" aria-hidden="true">✿</span></div>
+    <button id="ws-btn" class="ws-btn" title="切换工作目录"><span aria-hidden="true">📂</span><span id="ws-name">…</span></button>
+    <div class="tb-group">
+      <label class="tb-field"><span>主文件</span><select id="main-select"></select></label>
+      <label class="tb-field"><span>引擎</span><select id="engine-select"></select></label>
+      <label class="switch" title="文件变动后自动编译"><input type="checkbox" id="auto-toggle"><span class="switch-track" aria-hidden="true"></span><span>自动编译</span></label>
+    </div>
+    <div class="seg" id="mode-seg" role="group" aria-label="编辑模式">
+      <button type="button" data-mode="classic">传统</button>
+      <button type="button" data-mode="ai">AI ✦</button>
+    </div>
+    <div class="spacer"></div>
+    <span id="remote-dot" class="remote-dot" title="远端状态"></span>
+    <button id="compile-btn" class="compile-btn" title="编译（⌘↵ / Ctrl+Enter）">
+      <svg class="clapper-icon" viewBox="0 0 32 28" aria-hidden="true">
+        <rect x="3" y="11" width="26" height="15" rx="2.5" fill="#4A3540"/>
+        <path d="M7 16.5h10M7 21h14" stroke="#FFD6E4" stroke-width="1.6" stroke-linecap="round"/>
+        <rect x="3" y="8" width="26" height="3.6" fill="#fff" stroke="#4A3540" stroke-width=".8"/>
+        <path d="M5 8h3l-2 3.6H3zM12 8h3l-2 3.6h-3zM19 8h3l-2 3.6h-3zM26 8h3l-2 3.6h-3z" fill="#F48FB1"/>
+        <g class="clap-top">
+          <rect x="3" y="3" width="26" height="4" rx=".8" fill="#fff" stroke="#4A3540" stroke-width=".8"/>
+          <path d="M4 3h3l2 4H6zM11 3h3l2 4h-3zM18 3h3l2 4h-3zM25 3h3l1 2v2h-2z" fill="#F48FB1"/>
+        </g>
+      </svg>
+      <span class="compile-label" id="compile-label">Action!</span>
+      <span id="take-chip" class="take-chip">Take 0</span>
+    </button>
+  </header>
+
+  <main id="workspace" class="workspace">
+    <aside id="sidebar" class="sidebar">
+      <div class="side-head">
+        <span class="side-title"><span class="sakura-ico sm" aria-hidden="true"></span>文件</span>
+        <div class="side-actions">
+          <button class="icon-btn" id="btn-new-file" title="新建文件">＋</button>
+          <button class="icon-btn" id="btn-new-dir" title="新建文件夹">▣</button>
+          <button class="icon-btn" id="btn-upload" title="添加本地文件">⇪</button>
+          <button class="icon-btn" id="btn-refresh" title="刷新">↻</button>
+        </div>
+      </div>
+      <div id="tree" class="tree"></div>
+      <input type="file" id="upload-input" multiple hidden>
+      <div id="mascot" class="mascot m-state-idle">
+        <div id="mascot-bubble" class="bubble" hidden></div>
+        <div id="mascot-figure" class="mascot-figure" title="戳戳我"></div>
+        <button id="mascot-hide" class="icon-btn mascot-hide" title="隐藏看板娘">×</button>
+      </div>
+      <button id="mascot-show" class="mascot-show" hidden>✿ 召唤看板娘</button>
+    </aside>
+
+    <section id="editor-pane" class="pane editor-pane">
+      <div class="tabs-row">
+        <div id="tabs" class="tabs"></div>
+        <div class="editor-tools">
+          <button class="btn btn-ghost btn-xs ai-only" id="btn-annotate-quick" title="把选中内容留言给 Claude">✎ 留言</button>
+          <button class="btn btn-ghost btn-xs" id="btn-locate" title="在 PDF 中定位当前行（⌘J）">📍 定位</button>
+        </div>
+      </div>
+      <div id="conflict-bar" class="conflict-bar" hidden>
+        <span id="conflict-text"></span>
+        <button class="btn btn-soft btn-xs" id="btn-keep-mine">保留我的</button>
+        <button class="btn btn-ghost btn-xs" id="btn-take-disk">采用磁盘版本</button>
+      </div>
+      <div class="editor-body">
+        <div id="editor-host" class="editor-host"></div>
+        <div id="binary-view" class="binary-view" hidden></div>
+        <div id="editor-empty" class="editor-empty">
+          <img src="/img/clapper.svg" alt="" class="empty-art">
+          <p>从左侧选一个文件开始吧 ✿</p>
+          <p class="muted small">⌘S 保存 · ⌘↵ 编译 · ⌘J 定位到 PDF · 双击 PDF 回到源码</p>
+        </div>
+        <div id="change-chip" class="change-chip" hidden></div>
+      </div>
+      <div class="editor-status"><span id="status-pos">—</span><span id="status-save"></span></div>
+    </section>
+
+    <div id="film-divider" class="film-divider" title="拖动调整宽度，双击复原" role="separator" aria-orientation="vertical"></div>
+
+    <section id="pdf-pane" class="pane pdf-pane">
+      <div class="pdf-toolbar">
+        <span id="pdf-indicator" class="pdf-indicator">📷 0/0</span>
+        <div class="spacer"></div>
+        <button class="icon-btn" id="pdf-zoom-out" title="缩小">－</button>
+        <span id="pdf-zoom" class="pdf-zoom">100%</span>
+        <button class="icon-btn" id="pdf-zoom-in" title="放大">＋</button>
+        <button class="btn btn-ghost btn-xs" id="pdf-fit" title="适应宽度">适应宽度</button>
+        <a class="icon-btn disabled" id="pdf-download" title="下载 PDF" download="output.pdf" href="#">⤓</a>
+        <button class="icon-btn" id="pdf-finder" title="在 Finder 中显示">⌕</button>
+      </div>
+      <div id="pdf-scroll" class="pdf-scroll">
+        <div id="pdf-pages" class="pdf-pages" hidden></div>
+        <div id="pdf-empty" class="pdf-empty">
+          <div class="polaroid-empty">
+            <img src="/img/clapper.svg" alt="">
+            <p>还没有 PDF</p>
+            <p class="muted small">按 ⌘↵ 开拍第一条吧！</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside id="ai-drawer" class="ai-drawer">
+      <div class="ai-head"><span class="ai-title">✦ AI 片场</span><button class="icon-btn" id="ai-collapse" title="收起">⇥</button></div>
+      <div class="ai-scroll">
+        <section class="card">
+          <div class="card-head"><h4>连接</h4></div>
+          <div id="ai-conn"></div>
+          <div id="ai-mcp-url" class="mcp-url muted small"></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h4>批注</h4><span id="ann-count" class="chip chip-open"></span></div>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" id="btn-annotate">✎ 留言给 Claude</button>
+            <button class="btn btn-ghost btn-sm" id="btn-copy-prompt">复制提示词</button>
+          </div>
+          <div id="ai-annotations" class="ann-list"></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h4>活动</h4></div>
+          <div id="ai-activity" class="act-list"></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h4>时间线</h4><span id="hist-file" class="muted small"></span></div>
+          <div id="ai-history" class="hist-list"></div>
+        </section>
+      </div>
+    </aside>
+
+    <section id="diag-panel" class="diag-panel">
+      <div class="diag-head" id="diag-head">
+        <span class="diag-title">🎬 NG 记录</span>
+        <div id="diag-counts" class="diag-counts"></div>
+        <span id="diag-summary" class="diag-summary"></span>
+        <div class="spacer"></div>
+        <button class="btn btn-ghost btn-xs" id="diag-log">查看完整日志</button>
+        <button class="icon-btn" id="diag-toggle" title="展开/收起">▾</button>
+      </div>
+      <div id="diag-list" class="diag-list"></div>
+    </section>
+  </main>
+
+  <button id="ai-expand" class="ai-expand" hidden title="展开 AI 面板">✦ AI</button>
+  <div id="petal-layer" class="petal-layer" aria-hidden="true"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="boot" class="boot"><span class="spinner"></span><span>片场准备中…</span></div>
+</body>
+</html>

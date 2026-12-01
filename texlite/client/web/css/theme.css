@@ -1,0 +1,93 @@
+/* TeXLite theme: light sakura (浅粉樱花). Base tokens follow the plan table; *-ink variants are
+   darker text-only shades so small text meets WCAG AA (>= 4.5:1) on --bg / --surface / --surface-2. */
+:root {
+  --bg: #FFF6F9;
+  --surface: #FFFFFF;
+  --surface-2: #FFEFF4;
+  --primary: #F48FB1;
+  --primary-strong: #D9578A;
+  --primary-soft: #FFD6E4;
+  --border: #F5CADA;
+  --accent: #FFA65C;
+  --ink: #4A3540;
+  --muted: #9C7F8C;
+  --ok: #4FBF9C;
+  --warn: #F0A93B;
+  --err: #E5576F;
+
+  --primary-ink: #B83E6E;   /* pink text, 5.3:1 on white */
+  --muted-ink: #7D6170;     /* secondary text, 4.9:1 on --surface-2 */
+  --ok-ink: #1F7A5C;
+  --warn-ink: #8A5A00;
+  --err-ink: #B42F48;
+  --ok-soft: #E2F6EF;
+  --warn-soft: #FFF1DA;
+  --err-soft: #FFE3E8;
+
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow: 0 6px 18px rgba(217, 87, 138, .08), 0 1px 3px rgba(217, 87, 138, .08);
+  --shadow-lg: 0 18px 48px rgba(217, 87, 138, .18), 0 2px 6px rgba(217, 87, 138, .10);
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Maru Gothic ProN", "Hiragino Sans GB",
+          "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --font-round: "Hiragino Maru Gothic ProN", "Yuanti SC", "Arial Rounded MT Bold", "PingFang SC", system-ui, sans-serif;
+  --mono: "SF Mono", ui-monospace, Menlo, Monaco, "JetBrains Mono", Consolas, monospace;
+
+  --sakura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg fill='%23F48FB1'%3E%3Cpath d='M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z'/%3E%3Cpath transform='rotate(72)' d='M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z'/%3E%3Cpath transform='rotate(144)' d='M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z'/%3E%3Cpath transform='rotate(216)' d='M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z'/%3E%3Cpath transform='rotate(288)' d='M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z'/%3E%3C/g%3E%3Ccircle r='3' fill='%23FFA65C'/%3E%3C/svg%3E");
+  --petal-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%23D9578A' fill-opacity='0.045'%3E%3Cpath transform='translate(30 40) rotate(-20) scale(1.1)' d='M0 0C-4-3-6-9-3-13C-2-15-1-14.5 0-12.5C1-14.5 2-15 3-13C6-9 4-3 0 0Z'/%3E%3Cpath transform='translate(122 34) rotate(40)' d='M0 0C-4-3-6-9-3-13C-2-15-1-14.5 0-12.5C1-14.5 2-15 3-13C6-9 4-3 0 0Z'/%3E%3Cpath transform='translate(150 132) rotate(160) scale(1.25)' d='M0 0C-4-3-6-9-3-13C-2-15-1-14.5 0-12.5C1-14.5 2-15 3-13C6-9 4-3 0 0Z'/%3E%3Cpath transform='translate(68 142) rotate(100) scale(0.9)' d='M0 0C-4-3-6-9-3-13C-2-15-1-14.5 0-12.5C1-14.5 2-15 3-13C6-9 4-3 0 0Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: var(--font);
+  font-size: 13.5px;
+  color: var(--ink);
+  background: var(--bg) var(--petal-pattern) repeat;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+code { font-family: var(--mono); font-size: .92em; background: var(--surface-2); padding: 1px 5px; border-radius: 6px; }
+a { color: var(--primary-ink); }
+.muted { color: var(--muted-ink); }
+.small { font-size: 12px; }
+.spacer { flex: 1; }
+[hidden] { display: none !important; }
+::selection { background: var(--primary-soft); }
+:focus-visible { outline: 2px solid var(--primary-strong); outline-offset: 2px; }
+
+.sakura-ico { display: inline-block; width: 18px; height: 18px; background: var(--sakura) center/contain no-repeat; vertical-align: -3px; }
+.sakura-ico.sm { width: 13px; height: 13px; vertical-align: -2px; margin-right: 5px; }
+.spinner { display: inline-block; width: 22px; height: 22px; background: var(--sakura) center/contain no-repeat; animation: spin 1.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* scrollbars */
+* { scrollbar-width: thin; scrollbar-color: #F3B9CD transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #F6C6D7; border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: #EFA3BF; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- CodeMirror: sakura (hues from the plan, darkened where needed for AA) ---------- */
+.cm-s-sakura.CodeMirror { background: #FFFBFC; color: var(--ink); font-family: var(--mono); font-size: 13.5px; line-height: 1.62; height: 100%; }
+.cm-s-sakura .CodeMirror-gutters { background: #FFF6F9; border-right: 1px solid var(--border); }
+.cm-s-sakura .CodeMirror-linenumber { color: var(--muted); padding: 0 8px 0 4px; }
+.cm-s-sakura .CodeMirror-cursor { border-left: 2px solid var(--primary-strong); }
+.cm-s-sakura div.CodeMirror-selected, .cm-s-sakura.CodeMirror-focused div.CodeMirror-selected { background: #FFE0EA; }
+.cm-s-sakura .CodeMirror-line::selection, .cm-s-sakura .CodeMirror-line > span::selection, .cm-s-sakura .CodeMirror-line > span > span::selection { background: #FFE0EA; }
+.cm-s-sakura .CodeMirror-activeline-background { background: #FFF1F5; }
+.cm-s-sakura .CodeMirror-activeline-gutter { background: #FFE9F0; }
+.cm-s-sakura span.cm-tag { color: #C2457A; }                       /* \commands  (plan #D9578A) */
+.cm-s-sakura span.cm-atom, .cm-s-sakura span.cm-builtin,
+.cm-s-sakura span.cm-string { color: #9C4A90; }                    /* env / labels (plan #B65FA8) */
+.cm-s-sakura span.cm-keyword, .cm-s-sakura span.cm-variable-2,
+.cm-s-sakura span.cm-number { color: #6A5BB8; }                    /* math (plan #7A6BC8) */
+.cm-s-sakura span.cm-comment { color: #826A77; font-style: italic; } /* plan #B9A3AE */
+.cm-s-sakura span.cm-bracket { color: #A85A18; }                   /* plan #E08A3C */
+.cm-s-sakura span.cm-error { color: var(--err-ink); background: var(--err-soft); }
+.cm-s-sakura .CodeMirror-matchingbracket { color: #C2457A !important; background: #FFE0EA; outline: 1px solid var(--border); }
+.cm-s-sakura .CodeMirror-nonmatchingbracket { color: var(--err-ink) !important; }
+.CodeMirror-dialog { background: var(--surface-2); color: var(--ink); border-color: var(--border) !important; font-family: var(--font); }
+.CodeMirror-dialog input { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px; }
+.CodeMirror-search-match { background: #FFE7A8; }

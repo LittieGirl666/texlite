@@ -1,0 +1,11 @@
+This is BibTeX, Version 0.99d (TeX Live 2024)
+The top-level auxiliary file: main.aux
+The style file: plain.bst
+Database file #1: refs.bib
+I was expecting a `,' or a `}'---line 12 of file refs.bib
+ :   title = {Foo}
+ : 
+I'm skipping whatever remains of this entry
+Warning--I didn't find a database entry for "nobody2020"
+Warning--empty journal in knuth1984
+(There were 1 error message)

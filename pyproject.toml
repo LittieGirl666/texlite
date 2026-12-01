@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "texlite"
+version = "0.1.0"
+description = "Lightweight remote LaTeX compile service with a local sakura-themed editor and MCP bridge for Claude Code"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = []
+license = {text = "MIT"}
+
+[project.scripts]
+texlite = "texlite.client.cli:main"
+texlite-server = "texlite.server.app:main"
+
+[tool.setuptools]
+packages = ["texlite", "texlite.server", "texlite.client"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+"texlite.client" = ["web/*", "web/**/*"]

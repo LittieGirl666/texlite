@@ -1,0 +1,25 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\title{TeXLite Demo: A Tiny Paper}
+\author{Sakura Studio}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This short document exercises the TeXLite pipeline: multi-file input,
+cross references, citations and a bit of mathematics.
+\end{abstract}
+
+\input{sections/intro}
+\input{sections/method}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 180" width="140" height="180" class="mascot-svg" role="img" aria-label="看板娘">
+  <!-- Original chibi mascot for TeXLite: orange bob, pink beret with a sakura pin, clapperboard.
+       State groups (class "m-alt") are hidden by default and switched on by CSS classes on #mascot. -->
+  <defs>
+    <linearGradient id="m-iris" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4A2C3B"/>
+      <stop offset="0.55" stop-color="#9C4A78"/>
+      <stop offset="1" stop-color="#E58AB0"/>
+    </linearGradient>
+    <linearGradient id="m-hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB15E"/>
+      <stop offset="1" stop-color="#F48A2E"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse id="m-shadow" cx="70" cy="173" rx="30" ry="4" fill="#F5CADA" opacity="0.8"/>
+
+  <g id="m-root">
+    <!-- back hair -->
+    <path id="m-hair-back" d="M28 70 C26 42 46 26 70 26 C94 26 114 42 112 70 L113 97 C113 105 106 109 99 105 L41 105 C34 109 27 105 27 97 Z" fill="url(#m-hair)"/>
+    <path d="M34 92 C34 100 40 104 46 101 L94 101 C100 104 106 100 106 92" fill="none" stroke="#E07A26" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+
+    <!-- body -->
+    <g id="m-body">
+      <rect x="58" y="155" width="8" height="14" rx="3" fill="#FFE3D3"/>
+      <rect x="74" y="155" width="8" height="14" rx="3" fill="#FFE3D3"/>
+      <ellipse cx="61" cy="170" rx="7" ry="3.8" fill="#8A4E68"/>
+      <ellipse cx="79" cy="170" rx="7" ry="3.8" fill="#8A4E68"/>
+      <path d="M44 140 L96 140 L104 159 Q70 166 36 159 Z" fill="#F48FB1" stroke="#E0709A" stroke-width="1"/>
+      <path d="M57 142 L53 160 M70 142 L70 163 M83 142 L87 160" stroke="#E0709A" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M50 108 Q70 102 90 108 L96 142 L44 142 Z" fill="#FFFFFF" stroke="#F5CADA" stroke-width="1.2"/>
+      <path d="M52 108 Q70 118 88 108 L84 120 Q70 126 56 120 Z" fill="#FFD6E4" stroke="#F48FB1" stroke-width="1"/>
+      <path d="M70 120 L61 115 L62 125 Z" fill="#FFA65C"/>
+      <path d="M70 120 L79 115 L78 125 Z" fill="#FFA65C"/>
+      <circle cx="70" cy="120" r="2.6" fill="#F08A3A"/>
+      <!-- left arm (viewer's left), relaxed -->
+      <path d="M51 110 Q40 118 40 132 L47 134 Q48 122 55 116 Z" fill="#FFFFFF" stroke="#F5CADA" stroke-width="1.2"/>
+      <circle cx="43.5" cy="135" r="4.6" fill="#FFE3D3"/>
+      <rect x="65" y="99" width="10" height="9" rx="2" fill="#FBD3C1"/>
+    </g>
+
+    <!-- face -->
+    <ellipse id="m-face" cx="70" cy="74" rx="33" ry="30" fill="#FFE9DE"/>
+    <g id="m-blush" fill="#FF9BB8" opacity="0.6">
+      <ellipse cx="48.5" cy="86" rx="6" ry="3.4"/>
+      <ellipse cx="91.5" cy="86" rx="6" ry="3.4"/>
+    </g>
+
+    <!-- eyes: default open -->
+    <g id="m-eyes-open">
+      <ellipse cx="57" cy="79" rx="5.8" ry="7.4" fill="#5B3346"/>
+      <ellipse cx="57" cy="79.6" rx="4.5" ry="6.1" fill="url(#m-iris)"/>
+      <ellipse cx="57" cy="80.2" rx="2.1" ry="2.9" fill="#3A2030"/>
+      <circle cx="55.2" cy="76.4" r="1.9" fill="#FFFFFF"/>
+      <circle cx="58.8" cy="82.8" r="0.9" fill="#FFFFFF"/>
+      <ellipse cx="83" cy="79" rx="5.8" ry="7.4" fill="#5B3346"/>
+      <ellipse cx="83" cy="79.6" rx="4.5" ry="6.1" fill="url(#m-iris)"/>
+      <ellipse cx="83" cy="80.2" rx="2.1" ry="2.9" fill="#3A2030"/>
+      <circle cx="81.2" cy="76.4" r="1.9" fill="#FFFFFF"/>
+      <circle cx="84.8" cy="82.8" r="0.9" fill="#FFFFFF"/>
+      <path d="M50.4 72.6 Q57 68.6 63.6 72.8 M76.4 72.8 Q83 68.6 89.6 72.6" fill="none" stroke="#4A2C3B" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <!-- focused (compiling) -->
+    <g id="m-eyes-focus" class="m-alt">
+      <ellipse cx="57" cy="80.6" rx="4.6" ry="4.4" fill="url(#m-iris)"/>
+      <circle cx="55.6" cy="79.4" r="1.4" fill="#FFFFFF"/>
+      <ellipse cx="83" cy="80.6" rx="4.6" ry="4.4" fill="url(#m-iris)"/>
+      <circle cx="81.6" cy="79.4" r="1.4" fill="#FFFFFF"/>
+      <path d="M50.6 76.6 Q57 74.4 63.4 76.6 M76.6 76.6 Q83 74.4 89.4 76.6" fill="none" stroke="#4A2C3B" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M51 68.8 L61 70.6 M89 68.8 L79 70.6" stroke="#C9753A" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    <!-- happy ^^ (success) -->
+    <g id="m-eyes-happy" class="m-alt" fill="none" stroke="#4A2C3B" stroke-width="2.4" stroke-linecap="round">
+      <path d="M51 81 Q57 72.5 63 81"/>
+      <path d="M77 81 Q83 72.5 89 81"/>
+    </g>
+    <!-- > < (error) -->
+    <g id="m-eyes-dizzy" class="m-alt" fill="none" stroke="#4A2C3B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M52 74.5 L61 79 L52 83.5"/>
+      <path d="M88 74.5 L79 79 L88 83.5"/>
+    </g>
+    <!-- looking up (claude / thinking) -->
+    <g id="m-eyes-think" class="m-alt">
+      <ellipse cx="57" cy="79" rx="5.8" ry="7.4" fill="#5B3346"/>
+      <ellipse cx="57.6" cy="78.6" rx="4.5" ry="6.1" fill="url(#m-iris)"/>
+      <ellipse cx="58.4" cy="77.2" rx="2.1" ry="2.9" fill="#3A2030"/>
+      <circle cx="56.4" cy="75.2" r="1.9" fill="#FFFFFF"/>
+      <ellipse cx="83" cy="79" rx="5.8" ry="7.4" fill="#5B3346"/>
+      <ellipse cx="83.6" cy="78.6" rx="4.5" ry="6.1" fill="url(#m-iris)"/>
+      <ellipse cx="84.4" cy="77.2" rx="2.1" ry="2.9" fill="#3A2030"/>
+      <circle cx="82.4" cy="75.2" r="1.9" fill="#FFFFFF"/>
+      <path d="M50.4 72.6 Q57 68.6 63.6 72.8 M76.4 72.8 Q83 68.6 89.6 72.6" fill="none" stroke="#4A2C3B" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+
+    <!-- mouths -->
+    <path id="m-mouth-smile" d="M65.5 92.5 Q70 96.6 74.5 92.5" fill="none" stroke="#B8475F" stroke-width="1.8" stroke-linecap="round"/>
+    <g id="m-mouth-open" class="m-alt">
+      <path d="M64.5 91.5 Q70 100.5 75.5 91.5 Z" fill="#D9576F" stroke="#B8475F" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M66.8 95.2 Q70 93.8 73.2 95.2 Q70 98.4 66.8 95.2 Z" fill="#FF9BB0"/>
+    </g>
+    <ellipse id="m-mouth-o" class="m-alt" cx="70" cy="94" rx="2.3" ry="2.7" fill="#D9576F"/>
+    <path id="m-mouth-wavy" class="m-alt" d="M63.5 94.5 q1.6 -2.2 3.2 0 t3.2 0 t3.2 0 t3.2 0" fill="none" stroke="#B8475F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- front hair: bangs + side locks -->
+    <g id="m-hair-front">
+      <path d="M36 80 C33 58 46 40 70 40 C94 40 107 58 104 80 L100 66 L95 72 L90 58 L82 66 L76 55 L68 64 L60 54 L54 66 L47 59 L42 72 Z" fill="url(#m-hair)" stroke="#E9822F" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M36 74 C32 88 34 100 40 107 C42 98 43 88 44 78 Z" fill="url(#m-hair)" stroke="#E9822F" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M104 74 C108 88 106 100 100 107 C98 98 97 88 96 78 Z" fill="url(#m-hair)" stroke="#E9822F" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M51 48 Q61 42.5 73 44" fill="none" stroke="#FFD29E" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+    </g>
+
+    <!-- beret with a tiny stem and a sakura pin -->
+    <g id="m-beret" transform="rotate(-10 66 36)">
+      <path d="M33 42 C33 26 51 17 70 17 C90 17 105 26 103 38 C102 44 92 46 70 46 C48 46 33 47 33 42 Z" fill="#F48FB1" stroke="#E36F98" stroke-width="1.2"/>
+      <path d="M35 41 C50 47.5 88 47.5 102 39" fill="none" stroke="#E36F98" stroke-width="3" stroke-linecap="round"/>
+      <path d="M68 17.5 q1 -6 5.5 -6" fill="none" stroke="#D9578A" stroke-width="3" stroke-linecap="round"/>
+      <path d="M47 26 Q58 20.5 70 20.5" fill="none" stroke="#FFC2D6" stroke-width="2.4" stroke-linecap="round"/>
+      <g transform="translate(91 32) scale(0.5)" fill="#FFFFFF" stroke="#F48FB1" stroke-width="1.4">
+        <path d="M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z"/>
+        <path transform="rotate(72)" d="M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z"/>
+        <path transform="rotate(144)" d="M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z"/>
+        <path transform="rotate(216)" d="M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z"/>
+        <path transform="rotate(288)" d="M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z"/>
+        <circle r="3" fill="#FFA65C" stroke="none"/>
+      </g>
+    </g>
+
+    <!-- clapperboard held in the right hand -->
+    <g id="m-clapper" transform="rotate(-8 112 132)">
+      <rect x="96" y="124" width="34" height="24" rx="2.5" fill="#4A3540"/>
+      <path d="M101 132 h14 M101 137 h20 M101 142 h10" stroke="#FFD6E4" stroke-width="1.4" stroke-linecap="round"/>
+      <rect x="96" y="118" width="34" height="6" fill="#FFFFFF" stroke="#4A3540" stroke-width="0.8"/>
+      <path d="M99 118 h4 l-3 6 h-4 Z M107 118 h4 l-3 6 h-4 Z M115 118 h4 l-3 6 h-4 Z M123 118 h4 l-3 6 h-4 Z" fill="#F48FB1"/>
+      <g id="m-clapper-top">
+        <rect x="96" y="111" width="34" height="6" rx="1" fill="#FFFFFF" stroke="#4A3540" stroke-width="0.8"/>
+        <path d="M98 111 h4 l3 6 h-4 Z M106 111 h4 l3 6 h-4 Z M114 111 h4 l3 6 h-4 Z M122 111 h4 l3 6 h-4 Z" fill="#F48FB1"/>
+      </g>
+      <circle cx="97.4" cy="117.6" r="1.6" fill="#4A3540"/>
+    </g>
+    <!-- right arm over the board -->
+    <path d="M89 110 Q101 116 103 128 L96 131 Q93 121 86 116 Z" fill="#FFFFFF" stroke="#F5CADA" stroke-width="1.2"/>
+    <circle cx="99.5" cy="132" r="4.8" fill="#FFE3D3"/>
+
+    <!-- effects -->
+    <path id="m-sweat" class="m-alt" d="M105 50 C102 55 101 58 103 60.5 C105 62.5 108.4 60.5 107.6 57.4 C107 55 106 53 105 50 Z" fill="#BFE6FA" stroke="#6CBDE6" stroke-width="0.8"/>
+    <g id="m-sparkles" class="m-alt">
+      <path class="spark" d="M20 37 Q20 44 27 44 Q20 44 20 51 Q20 44 13 44 Q20 44 20 37 Z" fill="#FFC145"/>
+      <path class="spark" d="M124 24 Q124 30 130 30 Q124 30 124 36 Q124 30 118 30 Q124 30 124 24 Z" fill="#F48FB1"/>
+      <path class="spark" d="M122 79.5 Q122 84 126.5 84 Q122 84 122 88.5 Q122 84 117.5 84 Q122 84 122 79.5 Z" fill="#FFA65C"/>
+      <path class="spark" d="M16 92 Q16 96 20 96 Q16 96 16 100 Q16 96 12 96 Q16 96 16 92 Z" fill="#F48FB1"/>
+    </g>
+    <g id="m-think" class="m-alt" fill="#FFFFFF" stroke="#D9578A" stroke-width="1">
+      <circle cx="112" cy="58" r="1.8"/>
+      <circle cx="118.5" cy="50" r="2.5"/>
+      <circle cx="126" cy="40.5" r="3.2"/>
+    </g>
+  </g>
+</svg>

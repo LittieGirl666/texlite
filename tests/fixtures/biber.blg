@@ -1,0 +1,3 @@
+[0] Config.pm:307> INFO - This is Biber 2.19
+[34] Utils.pm:410> WARN - Datamodel: article entry 'x' (refs.bib): Missing mandatory field 'journaltitle'
+[40] Utils.pm:410> ERROR - BibTeX subsystem: /tmp/abc/refs.bib_123.utf8, line 5, syntax error: found "}"

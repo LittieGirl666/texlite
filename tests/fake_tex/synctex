@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+import os, sys
+a = sys.argv[1:]
+print("This is SyncTeX command line utility, version 1.5 (fake)")
+print("SyncTeX result begin")
+if a[0] == "view":
+    print("Output:%s" % a[a.index("-o") + 1]); print("Page:1"); print("x:72.0"); print("y:110.0")
+    print("h:72.0"); print("v:110.0"); print("W:400.0"); print("H:10.0")
+else:
+    spec = a[a.index("-o") + 1]
+    pdf = spec.split(":", 3)[3]
+    print("Output:%s" % pdf); print("Input:%s/./main.tex" % os.path.dirname(os.path.abspath(pdf)))
+    print("Line:5"); print("Column:-1")
+print("SyncTeX result end")

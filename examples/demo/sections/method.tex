@@ -1,0 +1,11 @@
+\section{Method}
+\label{sec:method}
+We compile remotely and preview locally. The cost of a round trip is
+\begin{equation}
+  T = T_{\text{sync}} + T_{\text{tex}} + T_{\text{pdf}},
+  \label{eq:energy}
+\end{equation}
+where $T_{\text{sync}}$ is negligible once files are cached~\cite{lamport1994}.
+
+\subsection{Details}
+Each compile is called a \emph{take}. Good takes end with ``Cut!''.

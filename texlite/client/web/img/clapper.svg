@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 56" width="64" height="56" role="img" aria-label="场记板">
+  <rect x="6" y="22" width="52" height="30" rx="4" fill="#4A3540"/>
+  <path d="M13 31 h20 M13 38 h28 M13 45 h14" stroke="#FFD6E4" stroke-width="2.4" stroke-linecap="round"/>
+  <g transform="translate(47 41) scale(0.36)" fill="#F48FB1">
+    <path d="M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z"/>
+    <path transform="rotate(72)" d="M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z"/>
+    <path transform="rotate(144)" d="M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z"/>
+    <path transform="rotate(216)" d="M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z"/>
+    <path transform="rotate(288)" d="M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z"/>
+    <circle r="3.2" fill="#FFA65C"/>
+  </g>
+  <rect x="6" y="14" width="52" height="8" fill="#FFFFFF" stroke="#4A3540" stroke-width="1.4"/>
+  <path d="M10 14 h6 l-4 8 h-6 Z M22 14 h6 l-4 8 h-6 Z M34 14 h6 l-4 8 h-6 Z M46 14 h6 l-4 8 h-6 Z" fill="#F48FB1"/>
+  <g transform="rotate(-14 7 13)">
+    <rect x="6" y="5" width="52" height="8" rx="1.5" fill="#FFFFFF" stroke="#4A3540" stroke-width="1.4"/>
+    <path d="M9 5 h6 l4 8 h-6 Z M21 5 h6 l4 8 h-6 Z M33 5 h6 l4 8 h-6 Z M45 5 h6 l4 8 h-6 Z" fill="#F48FB1"/>
+  </g>
+  <circle cx="7.5" cy="13.5" r="2.2" fill="#4A3540"/>
+</svg>

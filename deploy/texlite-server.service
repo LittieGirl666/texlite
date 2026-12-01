@@ -1,0 +1,30 @@
+[Unit]
+Description=TeXLite remote LaTeX compile service
+After=network.target
+
+[Service]
+Type=simple
+User=texlite
+Group=texlite
+WorkingDirectory=/var/lib/texlite
+Environment=PYTHONPATH=/opt/texlite
+Environment=PYTHONUNBUFFERED=1
+Environment=TEXMFVAR=/var/lib/texlite/home/texmf-var
+ExecStart=/usr/bin/env python3 -m texlite.server --host 127.0.0.1 --port @PORT@ --data /var/lib/texlite --token-file /etc/texlite/token @EXTRA@
+Restart=on-failure
+RestartSec=3
+
+# hardening: TeX runs as the unprivileged 'texlite' user and can only write under /var/lib/texlite
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/texlite
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LimitNPROC=1024
+
+[Install]
+WantedBy=multi-user.target
