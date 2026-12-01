@@ -4,7 +4,7 @@
 # Re-running upgrades the code and restarts the service; token and data are kept.
 set -euo pipefail
 
-TEX=full; PORT=7700; SANDBOX=strict; SKIP_PKG=0; ALLOW=""
+TEX=full; PORT=7700; SANDBOX=strict; SKIP_PKG=0; ALLOW=""; APTOPTS=""
 for arg in "$@"; do
   case "$arg" in
     --tex=*) TEX="${arg#*=}" ;;
@@ -26,14 +26,23 @@ if [ "$SKIP_PKG" = 0 ]; then
   if command -v apt-get >/dev/null; then
     case "$TEX" in
       full)   TEXPKGS="texlive-full" ;;
-      medium) TEXPKGS="texlive-latex-extra texlive-xetex texlive-luatex texlive-bibtex-extra biber texlive-lang-chinese texlive-lang-cjk texlive-fonts-recommended texlive-fonts-extra texlive-science texlive-pictures fonts-noto-cjk" ;;
+      # medium = what papers typically need, without docs or the large font collections:
+      #   LaTeX core + common/extra packages, journal & conference classes (IEEEtran, acmart, elsarticle …),
+      #   TikZ/pgfplots, science (siunitx, algorithms …), BibTeX/natbib + biblatex/biber,
+      #   XeLaTeX/LuaLaTeX (fontspec), Chinese via ctex/xeCJK with the bundled Fandol fonts,
+      #   standard fonts (Times/Helvetica/Palatino clones, Latin Modern, cm-super).
+      medium) TEXPKGS="texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-publishers
+                       texlive-pictures texlive-science texlive-bibtex-extra biber
+                       texlive-xetex texlive-luatex texlive-lang-chinese texlive-lang-cjk
+                       texlive-fonts-recommended lmodern cm-super-minimal"
+              APTOPTS="--no-install-recommends" ;;
       none)   TEXPKGS="" ;;
       *) echo "--tex must be full|medium|none" >&2; exit 2 ;;
     esac
     export DEBIAN_FRONTEND=noninteractive
     apt-get update -q
     # shellcheck disable=SC2086
-    apt-get install -y -q python3 latexmk poppler-utils $TEXPKGS
+    apt-get install -y -q $APTOPTS python3 latexmk poppler-utils $TEXPKGS
   elif command -v dnf >/dev/null; then
     case "$TEX" in
       full)   TEXPKGS="texlive-scheme-full" ;;

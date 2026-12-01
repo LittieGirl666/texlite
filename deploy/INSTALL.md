@@ -4,7 +4,7 @@
 
 ```bash
 tar xzf texlite-server-0.1.0.tar.gz && cd texlite-server-0.1.0
-./install.sh                    # 默认装 texlite-full；想省空间用 --tex=medium，已装好 TeX 用 --tex=none
+./install.sh                    # 默认装 texlive-full（约 7.7 GB）；省空间用 --tex=medium（约 1 GB），已装好 TeX 用 --tex=none
 cat /etc/texlite/token          # 复制 token，本机配置时要用
 systemctl status texlite-server # 应为 active (running)
 ```
@@ -13,6 +13,7 @@ systemctl status texlite-server # 应为 active (running)
 - `install.sh` 最后会做自检，依次编译 pdflatex+bibtex+tikz、xelatex+ctex、biblatex+biber：
   - pdflatex 必须通过；
   - 另外两项显示 `!` 只表示对应宏包或字体没装。
+- `--tex=medium` 只装写论文常用的部分：LaTeX 常用和扩展宏包、期刊/会议模板（IEEEtran、acmart、elsarticle 等）、TikZ、siunitx/算法类宏包、BibTeX 和 biblatex/biber、XeLaTeX/LuaLaTeX、ctex 中文（自带 Fandol 字体）、常用字体（Times/Helvetica 等的替代字体、Latin Modern、cm-super）。不装文档、`texlive-fonts-extra` 和小语种；缺少的宏包可以之后用 `apt install` 补装。
 - 可选参数：
   - `--port=7700`
   - `--sandbox=relaxed`：允许 restricted shell-escape，并放开文件访问限制

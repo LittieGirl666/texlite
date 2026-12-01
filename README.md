@@ -35,7 +35,7 @@ cat /etc/texlite/token           # 本机配置时要用到这个 token
 
 | 参数 | 默认 | 说明 |
 |---|---|---|
-| `--tex=full\|medium\|none` | `full` | 用 apt/dnf 安装的 TeX 套件；`none` 表示已经装好 TeX |
+| `--tex=full\|medium\|none` | `full` | 用 apt/dnf 安装的 TeX 套件。`full` 即 texlive-full，约 7.7 GB；`medium` 约 1 GB，只装论文常用部分（模板、TikZ、biblatex、XeLaTeX、ctex 中文），不含文档和 fonts-extra；`none` 表示已经装好 TeX |
 | `--port=N` | `7700` | 监听端口，只绑定 127.0.0.1 |
 | `--sandbox=strict\|relaxed` | `strict` | `relaxed` 允许 restricted shell-escape，并放开文件访问限制，只用于可信文档 |
 | `--allow-read=DIR` | — | 严格模式下额外允许 TeX 读取的目录，可重复（例如共享字体目录） |
