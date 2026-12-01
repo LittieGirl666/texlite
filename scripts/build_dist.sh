@@ -11,9 +11,9 @@ S="dist/staging/texlite-server-$VER"
 mkdir -p "$S/texlite/server"
 cp texlite/__init__.py texlite/common.py "$S/texlite/"
 cp texlite/server/*.py "$S/texlite/server/"
-cp deploy/install.sh deploy/texlite-server.service deploy/INSTALL.md deploy/selfcheck.py "$S/"
+cp deploy/install.sh deploy/uninstall.sh deploy/texlite-server.service deploy/INSTALL.md deploy/selfcheck.py "$S/"
 cp -R deploy/selfcheck "$S/selfcheck"
-chmod +x "$S/install.sh" "$S/selfcheck.py"
+chmod +x "$S/install.sh" "$S/uninstall.sh" "$S/selfcheck.py"
 find "$S" -name __pycache__ -prune -exec rm -rf {} +
 COPYFILE_DISABLE=1 tar -C dist/staging -czf "dist/texlite-server-$VER.tar.gz" "texlite-server-$VER"
 

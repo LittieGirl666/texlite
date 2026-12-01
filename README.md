@@ -45,9 +45,10 @@ cat /etc/texlite/token           # 本机配置时要用到这个 token
 
 | 路径 | 内容 |
 |---|---|
-| `/opt/texlite/` | 代码；重新执行 `install.sh` 即升级 |
+| `/opt/texlite/` | 代码和 `uninstall.sh`；重新执行 `install.sh` 即升级 |
 | `/var/lib/texlite/` | 数据：blob 缓存、项目镜像；14 天未使用的项目会自动清理 |
 | `/etc/texlite/token` | 访问令牌（权限 640，root:texlite） |
+| `/etc/texlite/installed-packages` | install.sh 新装的包清单，供卸载时使用 |
 | `texlite-server.service` | 用 `systemctl status/restart texlite-server` 管理，日志用 `journalctl -u texlite-server -f` 查看 |
 
 不用 systemd 时，也可以手动运行：
@@ -56,6 +57,19 @@ cat /etc/texlite/token           # 本机配置时要用到这个 token
 python3 -m texlite.server --port 7700 --data ~/.texlite-server   # token 自动生成在 <data>/token
 # 其他参数：--timeout 120  --workers N  --sandbox strict|relaxed  --allow-read DIR  --check（只检测工具）
 ```
+
+**卸载并释放磁盘空间**
+
+```bash
+sudo /opt/texlite/uninstall.sh --dry-run          # 预览将删除的内容和大小
+sudo /opt/texlite/uninstall.sh                    # 删除服务、代码、数据、token、texlite 用户（保留 TeX 包）
+sudo /opt/texlite/uninstall.sh --purge-packages   # 同时删除 install.sh 装的 TeX Live 等包并清空 apt 缓存
+```
+
+- `install.sh` 会把新装的包（含依赖）记录在 `/etc/texlite/installed-packages`。`--purge-packages` 只删除这些包，并且只删除其他软件不再依赖的那部分；装 TeXLite 之前就有的包不受影响。
+- 可以释放的空间：full 约 7.7 GB，medium 约 1 GB，再加上 apt 缓存和编译数据。
+- `--keep-data` 保留数据和 token，方便以后重装。
+- 客户端的卸载方法见 [deploy/INSTALL.md](deploy/INSTALL.md#4-卸载)。
 
 ## 2. 客户端（本机 macOS / Linux）
 

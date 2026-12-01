@@ -20,13 +20,7 @@ systemctl status texlite-server # 应为 active (running)
   - `--allow-read=/srv/fonts`：严格沙箱下额外允许 TeX 读取的目录（可重复）。如果自检提示 `Sandbox: … reads files outside`，把提示中路径所在的目录加进来
   - `--skip-packages`：不安装系统包
 - 升级：解压新版本后重新执行 `./install.sh --tex=none`，token 和数据都会保留。
-- 卸载：
-
-  ```bash
-  systemctl disable --now texlite-server
-  rm -rf /opt/texlite /var/lib/texlite /etc/texlite /etc/systemd/system/texlite-server.service
-  userdel texlite
-  ```
+- 卸载：见文末「4. 卸载」。
 
 ## 2. 本机（macOS / Linux，Python ≥ 3.9）
 
@@ -50,3 +44,30 @@ texlite open ~/papers/my-paper                         # 自动打开浏览器�
 ```bash
 texlite mcp-config        # 打印配置和 `claude mcp add …` 命令
 ```
+
+## 4. 卸载
+
+**服务端**（root）
+
+```bash
+sudo /opt/texlite/uninstall.sh --dry-run          # 先看计划，不做任何改动
+sudo /opt/texlite/uninstall.sh                    # 删除服务、代码、数据、token 和 texlite 用户，保留 TeX 包
+sudo /opt/texlite/uninstall.sh --purge-packages   # 同时删除 install.sh 装的 TeX 等包，并清空 apt 下载缓存
+```
+
+- `install.sh` 会把本次新装的包（含依赖）记录在 `/etc/texlite/installed-packages`。`--purge-packages` 只删除这些包，而且只删除其他软件不再依赖的那部分；装 TeXLite 之前就有的包不会动。
+- 可以释放的空间：full 约 7.7 GB，medium 约 1 GB，再加上 apt 缓存和编译数据。
+- 可选参数：
+  - `--keep-data`：保留 `/var/lib/texlite` 和 token，方便以后重装
+  - `-y`：跳过确认
+- 由旧版 `install.sh` 安装的服务器没有包记录，脚本不会自动删包，而是打印手动删除的命令。
+
+**本机**
+
+```bash
+pip3 uninstall texlite
+rm -rf ~/.texlite                                  # 远端配置、token、皮肤
+rm -rf <工作目录>/.texlite <工作目录>/.mcp.json    # 每个用过的工作目录（快照和 PDF 缓存）
+claude mcp remove texlite                          # 如果曾经用 claude mcp add 注册过
+```
+

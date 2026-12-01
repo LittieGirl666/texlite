@@ -19,6 +19,18 @@ done
 [ "$(id -u)" = 0 ] || { echo "please run as root (sudo ./install.sh)" >&2; exit 1; }
 HERE="$(cd "$(dirname "$0")" && pwd)"
 say() { printf '\n\033[35m✿ %s\033[0m\n' "$*"; }
+STATE=/etc/texlite
+install -d -m 755 "$STATE"
+# Record packages that this run newly installs (incl. pulled-in dependencies) so uninstall.sh
+# can remove exactly those later — never anything that was on the system before.
+pkg_list() { if command -v dpkg-query >/dev/null; then dpkg-query -W -f='${Package}\n' 2>/dev/null; else rpm -qa --qf '%{NAME}\n' 2>/dev/null; fi | sort -u; }
+record_new_pkgs() {  # $1 = file with the package list taken before installing
+  pkg_list | comm -13 "$1" - > "$1.new" || true
+  { cat "$1.new"; cat "$STATE/installed-packages" 2>/dev/null || true; } | sed '/^$/d' | sort -u > "$STATE/installed-packages.tmp"
+  mv "$STATE/installed-packages.tmp" "$STATE/installed-packages"
+  echo "  recorded $(wc -l < "$1.new" | tr -d ' ') newly installed packages in $STATE/installed-packages"
+  rm -f "$1" "$1.new"
+}
 
 # ---- 1. packages -----------------------------------------------------------------------
 if [ "$SKIP_PKG" = 0 ]; then
@@ -41,16 +53,20 @@ if [ "$SKIP_PKG" = 0 ]; then
     esac
     export DEBIAN_FRONTEND=noninteractive
     apt-get update -q
+    BEFORE=$(mktemp); pkg_list > "$BEFORE"
     # shellcheck disable=SC2086
     apt-get install -y -q $APTOPTS python3 latexmk poppler-utils $TEXPKGS
+    record_new_pkgs "$BEFORE"
   elif command -v dnf >/dev/null; then
     case "$TEX" in
       full)   TEXPKGS="texlive-scheme-full" ;;
       medium) TEXPKGS="texlive-scheme-medium texlive-ctex texlive-biblatex biber texlive-xetex texlive-luatex" ;;
       none)   TEXPKGS="" ;;
     esac
+    BEFORE=$(mktemp); pkg_list > "$BEFORE"
     # shellcheck disable=SC2086
     dnf install -y python3 latexmk poppler-utils texlive-synctex $TEXPKGS
+    record_new_pkgs "$BEFORE"
   else
     echo "No apt-get/dnf found. Install python3 (>=3.8), TeX Live (latexmk, synctex) and poppler-utils," >&2
     echo "then rerun with --skip-packages." >&2
@@ -70,9 +86,12 @@ rm -rf /opt/texlite/texlite.new
 cp -R "$HERE/texlite" /opt/texlite/texlite.new
 rm -rf /opt/texlite/texlite && mv /opt/texlite/texlite.new /opt/texlite/texlite
 find /opt/texlite -name __pycache__ -prune -exec rm -rf {} +
+install -m 755 "$HERE/uninstall.sh" /opt/texlite/uninstall.sh
 
 # ---- 3. token ----------------------------------------------------------------------------
 install -d -m 750 -o root -g texlite /etc/texlite
+chmod 750 /etc/texlite && chown root:texlite /etc/texlite
+[ -f /etc/texlite/installed-packages ] && chmod 644 /etc/texlite/installed-packages
 if [ ! -s /etc/texlite/token ]; then
   python3 -c 'import secrets; print(secrets.token_urlsafe(32))' > /etc/texlite/token
   say "generated new token in /etc/texlite/token"
@@ -101,6 +120,7 @@ set -e
 say "done"
 echo "  service : systemctl status texlite-server   (logs: journalctl -u texlite-server -f)"
 echo "  listen  : 127.0.0.1:$PORT (not exposed; clients connect through an SSH tunnel)"
+echo "  remove  : sudo /opt/texlite/uninstall.sh [--purge-packages]"
 echo "  token   : $(cat /etc/texlite/token)"
 echo "  on your laptop:"
 echo "    texlite remote add myhost --ssh <user>@$(hostname -f 2>/dev/null || hostname) --token <token above>"
