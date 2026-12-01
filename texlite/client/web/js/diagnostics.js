@@ -1,4 +1,4 @@
-// diagnostics.js — the "NG 记录" panel: counts, severity filters, clickable items, full log.
+// diagnostics.js — the compile diagnostics panel: counts, severity filters, clickable items, full log.
 import { api, local } from './api.js';
 import { h, basename, textModal } from './dialogs.js';
 
@@ -18,12 +18,12 @@ export function initDiagnostics(app, els) {
   }
 
   function summaryText(r) {
-    if (!r) return '尚未开拍';
-    const take = r.take ? `Take ${r.take}` : '';
+    if (!r) return '尚未编译';
+    const take = r.take ? `第 ${r.take} 次` : '';
     const dur = typeof r.duration === 'number' ? `${r.duration.toFixed(1)} s` : '';
     const parts = [take];
     if (r.status === 'ok') parts.push(dur, r.pages ? `${r.pages} 页` : '');
-    else if (r.status === 'error') parts.push('NG', dur);
+    else if (r.status === 'error') parts.push('出错', dur);
     else if (r.status === 'timeout') parts.push('超时');
     else if (r.status === 'unreachable') parts.push('远端不可达');
     if (r.stale) parts.push('PDF 为上一版');
@@ -53,7 +53,7 @@ export function initDiagnostics(app, els) {
       }, h('span', { class: `diag-ico sev-${d.severity}` }, (SEV[d.severity] || {}).icon || '·'), h('span', { class: 'diag-loc' }, loc), h('span', { class: 'diag-msg' }, d.message)));
     });
     if (!rows.length) {
-      rows.push(h('div', { class: 'empty-note' }, !result ? '还没有编译记录' : result.status === 'ok' ? '一条 NG 都没有，完美的一条！' : '没有可显示的条目'));
+      rows.push(h('div', { class: 'empty-note' }, !result ? '还没有编译记录' : result.status === 'ok' ? '没有错误或警告' : '没有可显示的条目'));
     }
     els.list.replaceChildren(...rows);
   }

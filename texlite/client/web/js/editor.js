@@ -301,8 +301,8 @@ export function initEditor(app, els) {
   }
 
   function showChangeChip(source, n) {
-    const who = source === 'claude' ? '✿ Claude 修改了' : source === 'restore' ? '↺ 已恢复历史版本，变化' : '✎ 外部修改了';
-    els.chip.textContent = n ? `${who} ${n} 行` : (source === 'claude' ? '✿ Claude 修改了此文件' : '✎ 文件已更新');
+    const who = source === 'claude' ? 'Claude 修改了' : source === 'restore' ? '↺ 已恢复历史版本，变化' : '✎ 外部修改了';
+    els.chip.textContent = n ? `${who} ${n} 行` : (source === 'claude' ? 'Claude 修改了此文件' : '✎ 文件已更新');
     els.chip.hidden = false;
     clearTimeout(chipTimer);
     chipTimer = setTimeout(() => { els.chip.hidden = true; }, 4000);

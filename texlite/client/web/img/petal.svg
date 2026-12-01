@@ -1,10 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 40 40" width="40" height="40">
-  <g fill="#F48FB1" stroke="#D9578A" stroke-width="0.8">
-    <path d="M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z"/>
-    <path transform="rotate(72)" d="M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z"/>
-    <path transform="rotate(144)" d="M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z"/>
-    <path transform="rotate(216)" d="M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z"/>
-    <path transform="rotate(288)" d="M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="96%" r="100%">
+      <stop offset="0" stop-color="#DE93A6"/>
+      <stop offset=".38" stop-color="#F3CDD6"/>
+      <stop offset=".8" stop-color="#FCEDF0"/>
+      <stop offset="1" stop-color="#FFF9FA"/>
+    </radialGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity=".06"/>
+      <stop offset=".5" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".08"/>
+    </linearGradient>
+  </defs>
+  <path d="M20 47C8.5 40.5 1.5 27 3 14.5C4 6 10.5 1.2 15.8 2.8C17.9 3.5 19.3 5.6 20 8.6C20.7 5.6 22.1 3.5 24.2 2.8C29.5 1.2 36 6 37 14.5C38.5 27 31.5 40.5 20 47Z" fill="url(#g)"/>
+  <path d="M20 47C8.5 40.5 1.5 27 3 14.5C4 6 10.5 1.2 15.8 2.8C17.9 3.5 19.3 5.6 20 8.6C20.7 5.6 22.1 3.5 24.2 2.8C29.5 1.2 36 6 37 14.5C38.5 27 31.5 40.5 20 47Z" fill="url(#s)"/>
+  <g fill="none" stroke="#C97A8F" stroke-opacity=".22" stroke-width=".55" stroke-linecap="round">
+    <path d="M20 45.5C19.4 34 19.2 22 19.8 11"/>
+    <path d="M19.8 43C15.5 34.5 11.5 25 9.6 14.5"/>
+    <path d="M20.2 43C24.5 34.5 28.5 25 30.4 14.5"/>
+    <path d="M19.6 40C13 33 8 25.5 5.6 19"/>
+    <path d="M20.4 40C27 33 32 25.5 34.4 19"/>
   </g>
-  <circle r="3" fill="#FFA65C"/>
 </svg>

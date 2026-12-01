@@ -208,7 +208,7 @@ export function workspaceDialog(app) {
     (data.dirs || []).forEach((d) => list.append(
       h('button', { class: 'ws-item', title: d.path, onclick: () => go(d.path), ondblclick: () => closeFn && closeFn(d.path) },
         h('span', { class: 'ws-ico' }, '📁'), h('span', { class: 'ws-name' }, d.name),
-        d.has_tex ? h('span', { class: 'badge' }, '✿ TeX') : null)));
+        d.has_tex ? h('span', { class: 'badge' }, 'TeX') : null)));
   }
 
   const recent = (st.recent || []).filter((p) => !st.workspace || p !== st.workspace.root).slice(0, 6);
@@ -237,7 +237,7 @@ export function showUnauthorized() {
   if (boot) boot.remove();
   document.body.append(h('div', { id: 'unauth', class: 'unauth' },
     h('div', { class: 'unauth-card' },
-      h('div', { class: 'unauth-flower' }, '✿'),
+      h('div', { class: 'unauth-flower' }),
       h('h2', {}, '需要授权'),
       h('p', {}, '请打开终端里 ', h('code', {}, 'texlite open'), ' 打印的链接（带 ', h('code', {}, '?t=…'), '）。'),
       h('p', { class: 'muted small' }, '这个链接只需打开一次，之后浏览器会记住登录状态。'))));

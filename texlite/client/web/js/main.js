@@ -173,7 +173,7 @@ function onConfig(cfg) {
   applyMode();
   app.tree.render();
   app.editor.renderTabs();
-  if (modeChanged) app.mascot.say(cfg.mode === 'ai' ? 'AI 模式开启！在工作目录运行 claude 就能一起写啦 ✦' : '回到传统模式～', 'info');
+  if (modeChanged) app.mascot.say(cfg.mode === 'ai' ? '已切换到 AI 协作模式。在工作目录运行 claude 即可关联。' : '已回到传统模式。', 'info');
 }
 
 function applyMode() {
@@ -197,18 +197,18 @@ function setRemote(r) {
   if (app.state && app.state.remote) Object.assign(app.state.remote, r);
 }
 
-function setTake(n) { $('take-chip').textContent = `Take ${n || 0}`; }
+function setTake(n) { $('take-chip').textContent = `#${n || 0}`; }
 
 // ---------------- compile ----------------
 function setCompiling(on, take) {
   app.compiling = on;
   $('compile-btn').classList.toggle('compiling', on);
-  $('compile-label').textContent = on ? '拍摄中…' : 'Action!';
+  $('compile-label').textContent = on ? '编译中…' : '编译';
   if (on && take) setTake(take);
 }
 
 async function compile() {
-  if (app.compiling) { app.mascot.say('还在拍上一条呢，稍等一下下～', 'info'); return; }
+  if (app.compiling) { app.mascot.say('上一次编译还没结束，请稍候。', 'info'); return; }
   const take = app.lastTake + 1;
   setCompiling(true, take);
   app.mascot.setState('compiling', { take });
@@ -236,7 +236,7 @@ function onCompileStarted(ev) {
 
 function onCompileDone(res) {
   if (!res) return;
-  if (res.status === 'busy') { app.mascot.say('已有一条在拍了，等它结束～', 'info'); return; }
+  if (res.status === 'busy') { app.mascot.say('已有编译在进行，请稍候。', 'info'); return; }
   if (res.take && res.take <= app.handledTake) { setCompiling(false); return; }
   if (res.take) app.handledTake = res.take;
   app.lastTake = Math.max(app.lastTake, res.take || 0);
@@ -375,7 +375,7 @@ function bindGlobal() {
   window.addEventListener('drop', (e) => {
     if (inTree(e)) return;
     e.preventDefault();
-    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) toast('把文件拖到左侧文件树即可添加 ✿', 'info');
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) toast('把文件拖到左侧文件树即可添加', 'info');
   });
 }
 

@@ -130,7 +130,7 @@ export function initTree(app, els) {
       try { await api.upload(joinPath(dir, it.rel), it.file); ok++; } catch (e) { /* toast shown by api */ }
     }
     if (ok) {
-      toast(`已添加 ${ok} 个文件${dir ? '到 ' + dir : ''} ✿`, 'ok');
+      toast(`已添加 ${ok} 个文件${dir ? '到 ' + dir : ''}`, 'ok');
       if (dir) collapsed.delete(dir);
       refresh();
     }

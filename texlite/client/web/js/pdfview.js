@@ -1,4 +1,4 @@
-// pdfview.js — PDF.js viewer: lazy page rendering, fit-width/zoom, polaroid frames,
+// pdfview.js — PDF.js viewer: lazy page rendering, fit-width/zoom, page frames,
 // position kept across reloads, SyncTeX double-click (PDF → source) and highlight (source → PDF).
 import * as pdfjsLib from '/vendor/pdfjs/pdf.min.mjs';
 import { api, local } from './api.js';
@@ -166,7 +166,7 @@ export function initPdf(app, els) {
   }
 
   function updateIndicator() {
-    els.indicator.textContent = pages.length ? `📷 ${currentIndex() + 1}/${pages.length}` : '📷 0/0';
+    els.indicator.textContent = pages.length ? `${currentIndex() + 1} / ${pages.length}` : '0 / 0';
   }
   function updateZoomLabel() { els.zoomLabel.textContent = Math.round(scale * 100) + '%'; }
 

@@ -110,16 +110,21 @@ def parse_log(text: str, root: Optional[str] = None) -> List[Dict]:
             file_, lno, msg = m.group(1), int(m.group(2)), m.group(3).strip()
             raw = [line]
             j = i + 1
+            recent = None
             while j < n and j < i + 12:
                 raw.append(lines[j])
+                rm = re.match(r"^<recently read> (\\\S+)", lines[j])
+                if rm:
+                    recent = rm.group(1)
                 lm = _LNUM_RE.match(lines[j])
                 if lm:
                     if "Undefined control sequence" in msg:
                         cs = _CS_RE.search(lm.group(2))
-                        if cs:
-                            msg = "%s %s" % (msg.rstrip("."), cs.group(1))
+                        name = recent or (cs.group(1) if cs else None)
+                        if name:
+                            msg = "%s %s" % (msg.rstrip("."), name)
                     break
-                if not lines[j].strip():
+                if lines[j] == "":
                     break
                 j += 1
             diags.append(_diag(file_, lno, "error", msg, root, raw))

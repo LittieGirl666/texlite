@@ -1,16 +1,19 @@
-// mascot.js — the sidebar mascot: inlined SVG with CSS-driven states, speech bubble,
-// theme overrides (state.theme.mascot / state.theme.lines), hide toggle, petal burst.
+// mascot.js — sidebar mascot card. The illustration (/img/mascot.webp) is shown exactly as drawn; state is
+// conveyed around it (status label, ring colour, progress line, speech bubble) instead of altering the art.
+// Theme overrides: state.theme.mascot[state] swaps the image for that state, state.theme.lines the lines.
 import { local } from './api.js';
 import { h } from './dialogs.js';
 
+const DEFAULT_IMG = '/img/mascot.webp';
 const LINES = {
-  idle: ['今天也要好好写论文哦～', '写累了就伸个懒腰吧 ✿', '⌘↵ 就能开拍哦！', '保存是自动的，放心写吧～', '双击 PDF 可以跳回源码哦', '樱花开了，灵感也会开的！'],
-  compiling: ['Take {take}，Action!', '场记板准备——开拍！', '编译中，稍等一下下～'],
-  success: ['Cut！完美～共 {pages} 页', '这条过了！{pages} 页 ✿', 'OK！{duration} 秒拍完～'],
-  error: ['NG！{file} 第 {line} 行', 'NG 了…去看看 {file} 第 {line} 行吧', '啊咧？{message}'],
-  claude: ['Claude 改了 {file}～', 'Claude 调用了 {tool}～', 'Claude 正在帮忙哦 ✦'],
+  idle: ['今天也一起把论文写好吧。', '写累了就休息一下。', '⌘↵ 编译，⌘J 在 PDF 中定位。', '改动会自动保存，放心写。', '双击 PDF 可以回到对应的源码。'],
+  compiling: ['正在编译第 {take} 次…', '编译中，请稍候。'],
+  success: ['编译完成，共 {pages} 页。', '完成了，用时 {duration} 秒。', '这一版没有错误。'],
+  error: ['{file} 第 {line} 行有问题，去看看吧。', '编译出错：{message}', '有错误需要处理。'],
+  claude: ['Claude 修改了 {file}。', 'Claude 调用了 {tool}。', 'Claude 正在协助。'],
 };
-const STATES = ['idle', 'compiling', 'success', 'error', 'claude'];
+const LABELS = { idle: '待命', compiling: '编译中…', success: '完成', error: '有错误', claude: 'Claude 协作中' };
+const STATES = Object.keys(LABELS);
 
 function fill(tpl, vars) {
   let ok = true;
@@ -23,20 +26,13 @@ function fill(tpl, vars) {
 }
 
 export function initMascot(app, els) {
-  let svg = null;
-  let img = null;
+  const img = els.figure.querySelector('.mascot-img');
+  const label = els.figure.querySelector('.mascot-label');
   let state = 'idle';
   let stateTimer = null;
   let bubbleTimer = null;
   let hidden = local.get('texlite.mascot.hidden', false);
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  fetch('/img/mascot.svg').then((r) => r.text()).then((txt) => {
-    const tpl = document.createElement('template');
-    tpl.innerHTML = txt.replace(/<\?xml[^>]*\?>/, '').trim();
-    svg = tpl.content.querySelector('svg');
-    if (svg) { els.figure.prepend(svg); applyState(); }
-  }).catch(() => {});
 
   function pickLine(s, vars) {
     const custom = app.theme && app.theme.lines && app.theme.lines[s];
@@ -46,18 +42,17 @@ export function initMascot(app, els) {
     return filled[Math.floor(Math.random() * filled.length)];
   }
 
-  function applyState() {
+  function applyState(vars = {}) {
     els.box.className = 'mascot m-state-' + state + (hidden ? ' hidden' : '');
     els.showBtn.hidden = !hidden;
-    const custom = app.theme && app.theme.mascot && app.theme.mascot[state];
-    if (custom) {
-      if (!img) { img = h('img', { class: 'mascot-img', alt: '看板娘' }); els.figure.append(img); }
-      if (img.getAttribute('src') !== custom) img.src = custom;
-      img.hidden = false;
-      if (svg) svg.style.display = 'none';
-    } else {
-      if (img) img.hidden = true;
-      if (svg) svg.style.display = '';
+    const custom = app.theme && app.theme.mascot && (app.theme.mascot[state] || app.theme.mascot.idle);
+    const src = custom || DEFAULT_IMG;
+    if (img && img.getAttribute('src') !== src) img.src = src;
+    if (label) {
+      let text = LABELS[state];
+      if (state === 'success' && vars.pages) text = `完成 · ${vars.pages} 页`;
+      if (state === 'error' && vars.file && vars.line) text = `${vars.file}:${vars.line}`;
+      label.textContent = text;
     }
   }
 
@@ -75,7 +70,7 @@ export function initMascot(app, els) {
     if (!STATES.includes(s)) s = 'idle';
     state = s;
     clearTimeout(stateTimer);
-    applyState();
+    applyState(vars);
     if (say) {
       const mood = s === 'error' ? 'error' : s === 'success' ? 'happy' : 'info';
       speak(pickLine(s, vars), mood, s === 'error' ? 7000 : undefined);
@@ -90,19 +85,20 @@ export function initMascot(app, els) {
     speak(text, mood, 6500);
   }
 
+  // a light drift of real-looking petals (see /img/petal.svg) after a successful compile
   function celebrate() {
     if (reduceMotion || !els.petals) return;
     const W = window.innerWidth;
-    for (let i = 0; i < 22; i++) {
+    for (let i = 0; i < 14; i++) {
       const p = h('span', { class: 'petal' });
-      const size = 8 + Math.random() * 8;
-      const dur = 900 + Math.random() * 450;
-      const delay = Math.random() * 250;
-      p.style.cssText = `left:${(Math.random() * W).toFixed(0)}px;width:${size.toFixed(1)}px;height:${(size * 0.8).toFixed(1)}px;` +
-        `--dx:${((Math.random() - 0.5) * 180).toFixed(0)}px;--rot:${(Math.random() * 360).toFixed(0)}deg;` +
+      const size = 11 + Math.random() * 9;
+      const dur = 3200 + Math.random() * 2200;
+      const delay = Math.random() * 900;
+      p.style.cssText = `left:${(Math.random() * W * 1.1 - W * 0.05).toFixed(0)}px;width:${size.toFixed(1)}px;height:${(size * 1.2).toFixed(1)}px;` +
+        `--dx:${(-90 + Math.random() * 240).toFixed(0)}px;--rot:${(Math.random() * 360).toFixed(0)}deg;` +
         `animation-duration:${dur.toFixed(0)}ms;animation-delay:${delay.toFixed(0)}ms`;
       els.petals.append(p);
-      setTimeout(() => p.remove(), dur + delay + 80);
+      setTimeout(() => p.remove(), dur + delay + 100);
     }
   }
 
@@ -113,21 +109,21 @@ export function initMascot(app, els) {
   }
 
   els.hideBtn.addEventListener('click', (e) => { e.stopPropagation(); setHidden(true); });
-  els.showBtn.addEventListener('click', () => { setHidden(false); speak('我回来啦～', 'happy'); });
+  els.showBtn.addEventListener('click', () => { setHidden(false); speak('我在这里。', 'info'); });
   els.figure.addEventListener('click', () => {
     els.box.classList.add('m-poke');
     setTimeout(() => els.box.classList.remove('m-poke'), 500);
     if (state === 'idle') speak(pickLine('idle', {}), 'info');
   });
   setInterval(() => {
-    if (state === 'idle' && els.bubble.hidden && !document.hidden && !hidden && Math.random() < 0.45) speak(pickLine('idle', {}), 'info');
-  }, 50000);
+    if (state === 'idle' && els.bubble.hidden && !document.hidden && !hidden && Math.random() < 0.35) speak(pickLine('idle', {}), 'info');
+  }, 60000);
 
   applyState();
   return {
     setState, notify, celebrate,
     say: speak,
     isHidden: () => hidden,
-    refreshTheme: applyState,
+    refreshTheme: () => applyState(),
   };
 }

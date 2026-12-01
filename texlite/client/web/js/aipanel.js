@@ -33,7 +33,7 @@ export function initAiPanel(app, els) {
   }
 
   async function writeMcp() {
-    try { const r = await api.writeMcpConfig(); toast(`已写入 ${r.path} ✿`, 'ok'); } catch (e) { /* toast by api */ }
+    try { const r = await api.writeMcpConfig(); toast(`已写入 ${r.path}`, 'ok'); } catch (e) { /* toast by api */ }
   }
   async function copyCmd() {
     let r;
@@ -80,7 +80,7 @@ export function initAiPanel(app, els) {
     });
     if (!note) return;
     try { await api.addAnnotation({ file: sel.file, from: sel.from, to: sel.to, text: sel.text, note }); } catch (e) { return; }
-    toast('已留言 ✿ 在 Claude Code 里让它「处理批注」即可', 'ok', 4200);
+    toast('已留言。在 Claude Code 中让它「处理批注」即可', 'ok', 4200);
     try { setAnnotations((await api.annotations()).annotations || []); } catch (e) { /* SSE will catch up */ }
   }
 
@@ -138,7 +138,7 @@ export function initAiPanel(app, els) {
     }
     await app.editor.saveAll();
     try { await api.restore(path, it.id); } catch (e) { return; }
-    toast('已恢复 ✿', 'ok');
+    toast('已恢复', 'ok');
     scheduleHistory();
   }
 

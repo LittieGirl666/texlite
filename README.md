@@ -151,4 +151,4 @@ scripts/build_dist.sh                        # 生成 dist/ 下的服务端安�
 | `docs/API.md` | 浏览器与守护进程之间的接口约定 |
 | `deploy/` | install.sh、systemd 单元、INSTALL.md、安装自检 |
 
-看板娘是原创 SVG 角色（橙色短发、粉色贝雷帽、场记板）。第三方库：CodeMirror 5（MIT）、PDF.js（Apache-2.0）。
+界面采用自然风格的樱花主题：顶栏和空白页使用 CC0 樱花实拍照片，编译成功时落下写实花瓣，配色取自花瓣、树皮和春日天空。左下角的看板娘为插画原图，按原样展示，通过状态标签和边框颜色反映编译状态。素材来源见 [`texlite/client/web/img/CREDITS.md`](texlite/client/web/img/CREDITS.md)。第三方库：CodeMirror 5（MIT）、PDF.js（Apache-2.0）。

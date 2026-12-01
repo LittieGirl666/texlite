@@ -1,40 +1,43 @@
-/* TeXLite theme: light sakura (浅粉樱花). Base tokens follow the plan table; *-ink variants are
-   darker text-only shades so small text meets WCAG AA (>= 4.5:1) on --bg / --surface / --surface-2. */
+/* TeXLite theme: natural sakura. Colours are sampled from real cherry-blossom photos (blush petals,
+   deep-pink petal bases, bark brown, pale spring sky) and the warm paper tones of the mascot artwork.
+   *-ink variants are text-only shades that meet WCAG AA on --bg / --surface / --surface-2. */
 :root {
-  --bg: #FFF6F9;
+  --bg: #FAF6F3;            /* warm paper */
   --surface: #FFFFFF;
-  --surface-2: #FFEFF4;
-  --primary: #F48FB1;
-  --primary-strong: #D9578A;
-  --primary-soft: #FFD6E4;
-  --border: #F5CADA;
-  --accent: #FFA65C;
-  --ink: #4A3540;
-  --muted: #9C7F8C;
-  --ok: #4FBF9C;
-  --warn: #F0A93B;
-  --err: #E5576F;
+  --surface-2: #F7EFEC;     /* blush paper */
+  --primary: #D38C9E;       /* petal-base pink (fills, progress) */
+  --primary-strong: #A4566B;
+  --primary-soft: #F5E2E6;  /* pale petal */
+  --border: #E9DAD5;
+  --accent: #A9573A;        /* terracotta, from the mascot artwork */
+  --ink: #3B2B28;           /* bark brown */
+  --muted: #8E7974;
+  --ok: #5C9B7E;
+  --warn: #C48A35;
+  --err: #C0524F;
+  --sky: #DCE6F0;           /* pale spring sky */
 
-  --primary-ink: #B83E6E;   /* pink text, 5.3:1 on white */
-  --muted-ink: #7D6170;     /* secondary text, 4.9:1 on --surface-2 */
-  --ok-ink: #1F7A5C;
-  --warn-ink: #8A5A00;
-  --err-ink: #B42F48;
-  --ok-soft: #E2F6EF;
-  --warn-soft: #FFF1DA;
-  --err-soft: #FFE3E8;
+  --primary-ink: #96475D;
+  --muted-ink: #725E59;
+  --ok-ink: #2F6B52;
+  --warn-ink: #85581A;
+  --err-ink: #9E3532;
+  --ok-soft: #E8F2EC;
+  --warn-soft: #FBF0DD;
+  --err-soft: #F9E5E3;
 
-  --radius: 14px;
-  --radius-sm: 9px;
-  --shadow: 0 6px 18px rgba(217, 87, 138, .08), 0 1px 3px rgba(217, 87, 138, .08);
-  --shadow-lg: 0 18px 48px rgba(217, 87, 138, .18), 0 2px 6px rgba(217, 87, 138, .10);
-  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Maru Gothic ProN", "Hiragino Sans GB",
-          "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
-  --font-round: "Hiragino Maru Gothic ProN", "Yuanti SC", "Arial Rounded MT Bold", "PingFang SC", system-ui, sans-serif;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 4px 14px rgba(70, 45, 38, .07), 0 1px 2px rgba(70, 45, 38, .08);
+  --shadow-lg: 0 16px 40px rgba(70, 45, 38, .14), 0 2px 6px rgba(70, 45, 38, .08);
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+          "Noto Sans CJK SC", system-ui, sans-serif;
+  --font-round: var(--font);
+  --font-serif: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", Georgia, "Times New Roman", serif;
   --mono: "SF Mono", ui-monospace, Menlo, Monaco, "JetBrains Mono", Consolas, monospace;
 
-  --sakura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg fill='%23F48FB1'%3E%3Cpath d='M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z'/%3E%3Cpath transform='rotate(72)' d='M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z'/%3E%3Cpath transform='rotate(144)' d='M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z'/%3E%3Cpath transform='rotate(216)' d='M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z'/%3E%3Cpath transform='rotate(288)' d='M0 0C-5-4-7-11-4-16C-2.5-18.5-1-18 0-15.5C1-18 2.5-18.5 4-16C7-11 5-4 0 0Z'/%3E%3C/g%3E%3Ccircle r='3' fill='%23FFA65C'/%3E%3C/svg%3E");
-  --petal-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%23D9578A' fill-opacity='0.045'%3E%3Cpath transform='translate(30 40) rotate(-20) scale(1.1)' d='M0 0C-4-3-6-9-3-13C-2-15-1-14.5 0-12.5C1-14.5 2-15 3-13C6-9 4-3 0 0Z'/%3E%3Cpath transform='translate(122 34) rotate(40)' d='M0 0C-4-3-6-9-3-13C-2-15-1-14.5 0-12.5C1-14.5 2-15 3-13C6-9 4-3 0 0Z'/%3E%3Cpath transform='translate(150 132) rotate(160) scale(1.25)' d='M0 0C-4-3-6-9-3-13C-2-15-1-14.5 0-12.5C1-14.5 2-15 3-13C6-9 4-3 0 0Z'/%3E%3Cpath transform='translate(68 142) rotate(100) scale(0.9)' d='M0 0C-4-3-6-9-3-13C-2-15-1-14.5 0-12.5C1-14.5 2-15 3-13C6-9 4-3 0 0Z'/%3E%3C/g%3E%3C/svg%3E");
+  --sakura: url("/img/blossom.webp");   /* real blossom cut-out (CC0 photo) */
+  --branch: url("/img/sakura-branch.jpg");
 }
 
 * { box-sizing: border-box; }
@@ -43,7 +46,7 @@ body {
   font-family: var(--font);
   font-size: 13.5px;
   color: var(--ink);
-  background: var(--bg) var(--petal-pattern) repeat;
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
 }
@@ -57,37 +60,37 @@ a { color: var(--primary-ink); }
 ::selection { background: var(--primary-soft); }
 :focus-visible { outline: 2px solid var(--primary-strong); outline-offset: 2px; }
 
-.sakura-ico { display: inline-block; width: 18px; height: 18px; background: var(--sakura) center/contain no-repeat; vertical-align: -3px; }
+.sakura-ico { display: inline-block; width: 18px; height: 18px; background: var(--sakura) center/cover no-repeat; border-radius: 50%; vertical-align: -3px; }
 .sakura-ico.sm { width: 13px; height: 13px; vertical-align: -2px; margin-right: 5px; }
-.spinner { display: inline-block; width: 22px; height: 22px; background: var(--sakura) center/contain no-repeat; animation: spin 1.4s linear infinite; }
+.spinner { display: inline-block; width: 26px; height: 26px; background: var(--sakura) center/cover no-repeat; border-radius: 50%; animation: spin 3.2s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* scrollbars */
-* { scrollbar-width: thin; scrollbar-color: #F3B9CD transparent; }
+* { scrollbar-width: thin; scrollbar-color: #DCC9C4 transparent; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: #F6C6D7; border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
-::-webkit-scrollbar-thumb:hover { background-color: #EFA3BF; }
+::-webkit-scrollbar-thumb { background: #E2D2CD; border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: #CDB7B1; }
 ::-webkit-scrollbar-track { background: transparent; }
 
-/* ---------- CodeMirror: sakura (hues from the plan, darkened where needed for AA) ---------- */
-.cm-s-sakura.CodeMirror { background: #FFFBFC; color: var(--ink); font-family: var(--mono); font-size: 13.5px; line-height: 1.62; height: 100%; }
-.cm-s-sakura .CodeMirror-gutters { background: #FFF6F9; border-right: 1px solid var(--border); }
-.cm-s-sakura .CodeMirror-linenumber { color: var(--muted); padding: 0 8px 0 4px; }
+/* ---------- CodeMirror: sakura (natural palette; all token colours >= 4.5:1 on the editor bg) ---------- */
+.cm-s-sakura.CodeMirror { background: #FFFDFB; color: var(--ink); font-family: var(--mono); font-size: 13.5px; line-height: 1.62; height: 100%; }
+.cm-s-sakura .CodeMirror-gutters { background: #FAF5F2; border-right: 1px solid var(--border); }
+.cm-s-sakura .CodeMirror-linenumber { color: #A8958F; padding: 0 8px 0 4px; }
 .cm-s-sakura .CodeMirror-cursor { border-left: 2px solid var(--primary-strong); }
-.cm-s-sakura div.CodeMirror-selected, .cm-s-sakura.CodeMirror-focused div.CodeMirror-selected { background: #FFE0EA; }
-.cm-s-sakura .CodeMirror-line::selection, .cm-s-sakura .CodeMirror-line > span::selection, .cm-s-sakura .CodeMirror-line > span > span::selection { background: #FFE0EA; }
-.cm-s-sakura .CodeMirror-activeline-background { background: #FFF1F5; }
-.cm-s-sakura .CodeMirror-activeline-gutter { background: #FFE9F0; }
-.cm-s-sakura span.cm-tag { color: #C2457A; }                       /* \commands  (plan #D9578A) */
+.cm-s-sakura div.CodeMirror-selected, .cm-s-sakura.CodeMirror-focused div.CodeMirror-selected { background: #F5E2E6; }
+.cm-s-sakura .CodeMirror-line::selection, .cm-s-sakura .CodeMirror-line > span::selection, .cm-s-sakura .CodeMirror-line > span > span::selection { background: #F5E2E6; }
+.cm-s-sakura .CodeMirror-activeline-background { background: #FBF3F0; }
+.cm-s-sakura .CodeMirror-activeline-gutter { background: #F6ECE8; }
+.cm-s-sakura span.cm-tag { color: #A2445F; }                         /* \commands: petal-base pink */
 .cm-s-sakura span.cm-atom, .cm-s-sakura span.cm-builtin,
-.cm-s-sakura span.cm-string { color: #9C4A90; }                    /* env / labels (plan #B65FA8) */
+.cm-s-sakura span.cm-string { color: #7A5236; }                      /* environments / labels: bark */
 .cm-s-sakura span.cm-keyword, .cm-s-sakura span.cm-variable-2,
-.cm-s-sakura span.cm-number { color: #6A5BB8; }                    /* math (plan #7A6BC8) */
-.cm-s-sakura span.cm-comment { color: #826A77; font-style: italic; } /* plan #B9A3AE */
-.cm-s-sakura span.cm-bracket { color: #A85A18; }                   /* plan #E08A3C */
+.cm-s-sakura span.cm-number { color: #4A5F93; }                      /* math: dusk sky */
+.cm-s-sakura span.cm-comment { color: #85746F; font-style: italic; }
+.cm-s-sakura span.cm-bracket { color: #9A5232; }
 .cm-s-sakura span.cm-error { color: var(--err-ink); background: var(--err-soft); }
-.cm-s-sakura .CodeMirror-matchingbracket { color: #C2457A !important; background: #FFE0EA; outline: 1px solid var(--border); }
+.cm-s-sakura .CodeMirror-matchingbracket { color: #A2445F !important; background: #F5E2E6; outline: 1px solid var(--border); }
 .cm-s-sakura .CodeMirror-nonmatchingbracket { color: var(--err-ink) !important; }
 .CodeMirror-dialog { background: var(--surface-2); color: var(--ink); border-color: var(--border) !important; font-family: var(--font); }
 .CodeMirror-dialog input { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px; }
-.CodeMirror-search-match { background: #FFE7A8; }
+.CodeMirror-search-match { background: #F6E3B4; }
